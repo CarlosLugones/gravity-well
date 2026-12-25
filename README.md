@@ -4,6 +4,8 @@ A falling-block puzzle game on a circular board. Pieces drop toward a glowing co
 from every direction: steer them around the ring, fill a whole ring to clear it, and
 keep the stack away from the rim.
 
+**Play it at [gravitywell.carloslugones.com](https://gravitywell.carloslugones.com)**
+
 ![Gravity Well](og.png)
 
 ## How to play

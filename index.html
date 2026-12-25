@@ -5,13 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <title>Gravity Well</title>
 <meta name="description" content="A falling-block puzzle on a circular board. Pieces fall toward the core from every side: fill a whole ring to clear it.">
+<meta name="author" content="Carlos Lugones">
+<meta name="application-name" content="Gravity Well">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d14">
+<link rel="canonical" href="https://gravitywell.carloslugones.com/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gravity Well">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Gravity Well">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://gravitywell.carloslugones.com/">
 <meta property="og:title" content="Gravity Well">
-<meta property="og:description" content="A falling-block puzzle on a circular board. Pieces fall toward the core from every side.">
-<meta property="og:image" content="og.png">
+<meta property="og:description" content="A falling-block puzzle on a circular board. Pieces fall toward the core from every side: fill a whole ring to clear it.">
+<meta property="og:image" content="https://gravitywell.carloslugones.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gravity Well: colored blocks stacked in rings around a burning core.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gravity Well">
+<meta name="twitter:description" content="A falling-block puzzle on a circular board. Pieces fall toward the core from every side: fill a whole ring to clear it.">
+<meta name="twitter:image" content="https://gravitywell.carloslugones.com/og.png">
+<meta name="twitter:image:alt" content="Gravity Well: colored blocks stacked in rings around a burning core.">
 <style>
   :root {
     --bg: #0b0d14;
@@ -49,6 +69,22 @@
     background: rgba(255, 181, 71, 0.08); }
   .menu-btn.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); }
   .menu-btn.primary:focus { color: #1a1205; background: #ffc56e; }
+  a.menu-btn { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+  a.menu-btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+  .about { text-align: center; width: min(400px, 92vw); }
+  .about .logo { width: 76px; height: 76px; display: block; margin: 0 auto; }
+  .about-name { margin: 14px 0 4px; font-size: 30px; font-weight: 800; }
+  .about-name span { color: var(--accent); }
+  .about-tag { margin: 0; color: #c9cde0; font-size: 14px; }
+  .about-list { margin: 20px 0 18px; border: 1px solid var(--line); border-radius: 10px; text-align: left; font-size: 14px; }
+  .about-list div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 14px; }
+  .about-list div + div { border-top: 1px solid var(--line); }
+  .about-list dt { color: #a9aec4; }
+  .about-list dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .about-list a { color: var(--text); text-decoration: none; border-bottom: 1px solid rgba(255, 181, 71, 0.5);
+    outline: none; transition: color 0.15s; }
+  .about-list a:hover, .about-list a:focus { color: var(--accent); border-bottom-color: var(--accent); }
   .menu-note { margin-top: 20px; color: #f0f1f6; font-size: 15px; font-weight: 600; min-height: 18px;
     letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8); }
 
@@ -127,6 +163,7 @@
     <button class="menu-btn" data-nav data-action="demo">Watch demo</button>
     <button class="menu-btn" data-nav data-action="settings">Settings</button>
     <button class="menu-btn" data-nav data-action="controls">Controls</button>
+    <button class="menu-btn" data-nav data-action="about">About</button>
   </div>
   <div class="menu-note" id="menuBest"></div>
 </section>
@@ -143,6 +180,44 @@
       <input type="range" id="sfxVol" min="0" max="100" step="5" data-nav>
     </div>
     <div class="menu">
+      <button class="menu-btn" data-nav data-action="back">Back</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="about">
+  <div class="panel about">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <radialGradient id="logoCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffd38a"/>
+          <stop offset="0.5" stop-color="#ff8c3c" stop-opacity="0.6"/>
+          <stop offset="1" stop-color="#ff8c3c" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="31" fill="#0b0d14"/>
+      <g fill="none" stroke-width="7">
+        <path d="M32 6 A26 26 0 0 1 54.5 19" stroke="#4fd1c5"/>
+        <path d="M56.5 27 A26 26 0 0 1 45 54.5" stroke="#f6c945"/>
+        <path d="M36 57.7 A26 26 0 0 1 9.5 45" stroke="#b483f0"/>
+        <path d="M7 36 A26 26 0 0 1 19 9.5" stroke="#f2665a"/>
+      </g>
+      <circle cx="32" cy="32" r="15" fill="url(#logoCore)"/>
+      <circle cx="32" cy="32" r="5" fill="#0b0d14"/>
+    </svg>
+    <h2 class="about-name">Gravity <span>Well</span></h2>
+    <p class="about-tag">A falling-block puzzle on a circular board.</p>
+    <dl class="about-list">
+      <div><dt>Version</dt><dd id="aboutVersion"></dd></div>
+      <div><dt>Author</dt><dd><a href="https://carloslugones.com" target="_blank" rel="noopener" data-nav>Carlos Lugones</a></dd></div>
+      <div><dt>License</dt><dd><a href="https://github.com/CarlosLugones/gravity-well/blob/main/LICENSE" target="_blank" rel="noopener" data-nav>MIT</a></dd></div>
+    </dl>
+    <div class="menu">
+      <a class="menu-btn" href="https://github.com/CarlosLugones/gravity-well" target="_blank" rel="noopener" data-nav>
+        <!-- GitHub mark, from Simple Icons (CC0) -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        Source code
+      </a>
       <button class="menu-btn" data-nav data-action="back">Back</button>
     </div>
   </div>
@@ -258,6 +333,7 @@ const COLORS = {
   L: ['#f59a3d', '#ffcf9c'],
 };
 const LINE_SCORES = [0, 100, 300, 500, 800];
+const VERSION = '0.1.0';
 
 const el = id => document.getElementById(id);
 const mod = (n, m) => ((n % m) + m) % m;
@@ -581,6 +657,7 @@ function runAction(action) {
       showScreen('settings');
       break;
     case 'controls': Sound.sfx('select'); showScreen('controls'); break;
+    case 'about': Sound.sfx('select'); showScreen('about'); break;
     case 'back':
       Sound.sfx('back');
       if (screen === 'settings' && settingsReturn === 'pause') { showScreen('game'); focusFirst(); }
@@ -592,6 +669,7 @@ function runAction(action) {
 }
 
 document.addEventListener('click', e => {
+  if (e.target.closest('a[data-nav]')) { Sound.sfx('select'); return; }
   const b = e.target.closest('[data-action]');
   if (!b) return;
   e.stopPropagation();
@@ -1041,7 +1119,7 @@ document.addEventListener('keydown', e => {
     moveFocus(e.key === 'ArrowDown' ? 1 : -1);
   } else if (e.key === 'Escape' || e.key === 'Backspace') {
     e.preventDefault();
-    if (screen === 'settings' || screen === 'controls') runAction('back');
+    if (screen === 'settings' || screen === 'controls' || screen === 'about') runAction('back');
     else if (screen === 'game' && state === 'paused') runAction('resume');
   } else if (screen === 'game' && state === 'paused' && (e.key === 'p' || e.key === 'P')) {
     runAction('resume');
@@ -1518,6 +1596,7 @@ function frame(t) {
   requestAnimationFrame(frame);
 }
 
+el('aboutVersion').textContent = VERSION;
 resize();
 resizeFx();
 updateHud();
